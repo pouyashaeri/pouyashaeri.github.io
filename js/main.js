@@ -29,6 +29,20 @@ document.addEventListener("DOMContentLoaded", () => {
     })
   );
 
+  // Burger menu (phones)
+  const burger = $("#burger");
+  const menu = $("#mobile-menu");
+  const setMenu = (open) => {
+    menu.classList.toggle("open", open);
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open);
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  burger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", (e) => { if (!e.target.closest("#burger, #mobile-menu")) setMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+
   // Mobile navbar smooth scroll
   $$('.mobile-navbar a[href^="#"]').forEach((a) =>
     a.addEventListener("click", (e) => {
