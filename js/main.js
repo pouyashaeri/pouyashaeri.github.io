@@ -12,7 +12,10 @@ document.addEventListener("DOMContentLoaded", () => {
     themeSwitch.checked = dark;
     metaTheme.setAttribute("content", dark ? "#121212" : "#ffffff");
   };
-  applyTheme(localStorage.getItem("theme") === "dark");
+  // Default theme from the visitor's local clock (dark 7 pm - 7 am); a saved choice wins
+  const saved = localStorage.getItem("theme");
+  const hour = new Date().getHours();
+  applyTheme(saved ? saved === "dark" : hour >= 19 || hour < 7);
   themeSwitch.addEventListener("change", () => {
     applyTheme(themeSwitch.checked);
     localStorage.setItem("theme", themeSwitch.checked ? "dark" : "light");
