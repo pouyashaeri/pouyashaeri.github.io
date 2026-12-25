@@ -460,3 +460,95 @@ body.dark-mode {
     color: #1565c0;
     background: #fff;
 }
+
+/* Publications */
+.pub-year {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #1565c0;
+    margin: 1.4rem 0 0.4rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+.pub-year:first-child {
+    margin-top: 0;
+}
+
+.pub {
+    padding: 0.55rem 0 0.55rem 0.8rem;
+    border-left: 3px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.pub:hover {
+    border-left-color: #1565c0;
+    background: rgba(21, 101, 192, 0.05);
+}
+
+.pub-title {
+    font-weight: 600;
+    line-height: 1.35;
+    font-size: 0.95rem;
+}
+
+.pub-authors {
+    font-size: 0.82rem;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+.pub-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+    margin-top: 5px;
+    font-size: 0.8rem;
+}
+
+.pub-venue {
+    font-style: italic;
+    opacity: 0.85;
+}
+
+.pub-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 1px 7px;
+    border-radius: 99px;
+    background: rgba(21, 101, 192, 0.12);
+    color: #1565c0;
+}
+
+.pub-tag.pub-journal { background: rgba(46, 125, 50, 0.14); color: #2e7d32; }
+.pub-tag.pub-review { background: rgba(128, 128, 128, 0.18); color: #666; }
+
+.pub-links {
+    margin-left: auto;
+    display: flex;
+    gap: 0.35rem;
+}
+
+.pub-links a {
+    border: 1px solid rgba(21, 101, 192, 0.5);
+    border-radius: 6px;
+    padding: 0 8px;
+    font-size: 0.72rem;
+    line-height: 1.6;
+    text-decoration: none;
+}
+
+.pub-links a:hover {
+    background: #1565c0;
+    color: #fff;
+}
+
+.dark-mode .pub-year, .dark-mode .pub-tag { color: #90caf9; }
+.dark-mode .pub-tag.pub-journal { color: #81c784; }
+.dark-mode .pub-tag.pub-review { color: #bbb; }
+.dark-mode .pub-links a { border-color: rgba(144, 202, 249, 0.5); }
+.dark-mode .pub:hover { border-left-color: #90caf9; background: rgba(144, 202, 249, 0.07); }
