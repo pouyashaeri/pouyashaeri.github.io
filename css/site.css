@@ -696,3 +696,9 @@ body.dark-mode {
     #navbar-main .container-xl { padding-left: 15px; padding-right: 8px; }
     #navbar-main .navbar-brand { margin: 0; }
 }
+
+/* Phone: theme toggle on the right, next to the burger */
+@media (max-width: 991px) {
+    #navbar-main .theme-toggle { margin-left: auto; margin-right: 38px; }
+    #navbar-main .burger { margin-left: 6px; }
+}
