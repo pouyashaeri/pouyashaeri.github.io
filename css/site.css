@@ -46,7 +46,7 @@ html, body {
 .navbar-nav .nav-link {
     color: black; /* Default text color */
     text-decoration: none; /* Remove underline */
-    transition: color 0.3s ease; /* Smooth transition for text color */
+    transition: color 0.8s ease; /* Smooth transition for text color */
     font-weight: normal; /* Normal font weight by default */
 }
 
@@ -165,7 +165,7 @@ html, body {
         .toggle-label {
         width: 50px;
         height: 20px;
-        background: #ccc;
+        background: linear-gradient(90deg, #0a2a6b, #1565c0);
         border-radius: 50px;
         position: relative;
         cursor: pointer;
@@ -599,11 +599,11 @@ body.dark-mode {
 .experience .m-2 .badge {
     display: block; width: 14px; height: 14px; padding: 0; margin: 0; background: #fff;
     border: 1px solid #0d47a1 !important; border-radius: 4px;
-    box-shadow: none; animation: none;
+    box-shadow: 0 0 0 6px #f7f7f7; animation: none;
 }
 .dark-mode .experience > .col-auto::before { background: #64b5f6; }
 .dark-mode .experience .m-2 .badge {
-    background: #121212; border-color: #64b5f6 !important;
+    background: #121212; border-color: #64b5f6 !important; box-shadow: 0 0 0 6px #121212;
 }
 
 /* Section spacing: less space above titles, more below */
@@ -642,3 +642,18 @@ body.dark-mode {
     .feature > :not(.feature-img), .feature:nth-child(even) > :not(.feature-img), .feature .feature-img, .feature:nth-child(even) .feature-img { grid-column: 1; }
 }
 #projects .mini img.fig { object-fit: contain; background: #fff; border: 1px solid rgba(128, 128, 128, 0.25); }
+
+/* Dark mode header links: same blue hover/active effect as light mode */
+.dark-mode .navbar-nav .nav-link { transition: color 0.8s ease; }
+.dark-mode .navbar-nav .nav-link:hover,
+.dark-mode .navbar-nav .nav-link.active,
+.dark-mode .navbar-nav .nav-link.active:hover { color: #4d7cff !important; }
+.dark-mode .navbar-nav .nav-link.active { font-weight: bold; }
+.dark-mode .mobile-navbar a:hover { color: #4d7cff !important; }
+
+/* SBU logo is black on white: invert it in dark mode */
+.dark-mode img[src$="sbulogo.png"] { filter: invert(1); }
+
+/* Header name: dark mode gets the same hover as light mode (#2962ff) */
+.navbar-brand { transition: color 0.8s ease; }
+.dark-mode .navbar-brand:hover, .dark-mode .navbar-brand:focus { color: #2962ff !important; }
