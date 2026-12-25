@@ -657,3 +657,42 @@ body.dark-mode {
 /* Header name: dark mode gets the same hover as light mode (#2962ff) */
 .navbar-brand { transition: color 0.8s ease; }
 .dark-mode .navbar-brand:hover, .dark-mode .navbar-brand:focus { color: #2962ff !important; }
+
+/* Burger menu on phones and tablets */
+.burger { display: none; }
+@media (max-width: 991px) {
+    .burger {
+        display: flex; flex-direction: column; justify-content: center; gap: 5px;
+        width: 40px; height: 40px; margin-left: auto; padding: 8px;
+        background: transparent; border: 0; cursor: pointer; color: #2b2b2b;
+    }
+    .burger span { display: block; height: 2px; width: 100%; background: currentColor; border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease; }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .burger:hover { color: #2962ff; }
+    .theme-toggle { left: 0; margin-left: 12px; }
+    .mobile-navbar {
+        display: block; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden;
+        padding-top: 0; padding-bottom: 0; border-bottom-width: 0;
+        transition: max-height 0.45s ease, opacity 0.35s ease, padding 0.45s ease, visibility 0s linear 0.45s;
+    }
+    .mobile-navbar.open {
+        max-height: 420px; opacity: 1; visibility: visible; padding-top: 6px; padding-bottom: 6px; border-bottom-width: 1px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        transition: max-height 0.45s ease, opacity 0.35s ease, padding 0.45s ease, visibility 0s;
+    }
+    .mobile-navbar ul { flex-direction: column; justify-content: flex-start; padding: 0 1rem; }
+    .mobile-navbar a { display: block; padding: 10px 6px; font-size: 15px; border-bottom: 1px solid rgba(128, 128, 128, 0.18); }
+    .mobile-navbar li:last-child a { border-bottom: 0; }
+}
+.dark-mode .burger { color: #dddddd; }
+.dark-mode .burger:hover { color: #4d7cff; }
+.dark-mode .mobile-navbar { background: #1e1e1e; border-bottom-color: #333; }
+
+/* Phone header: no extra left gutter, align with page content */
+@media (max-width: 991px) {
+    #navbar-main { padding-left: 0; padding-right: 0; }
+    #navbar-main .container-xl { padding-left: 15px; padding-right: 8px; }
+    #navbar-main .navbar-brand { margin: 0; }
+}
