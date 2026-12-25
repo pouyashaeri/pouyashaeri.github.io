@@ -556,7 +556,6 @@ body.dark-mode {
 /* Chips, skills, actions */
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .about-chips { margin: 0.4rem 0 1rem; }
-.about-actions { flex-wrap: wrap; margin-bottom: 0.5rem; }
 
 .chip {
     font-size: 0.78rem;
@@ -590,3 +589,9 @@ body.dark-mode {
     border-color: rgba(144, 202, 249, 0.35);
     background: rgba(144, 202, 249, 0.08);
 }
+
+/* Social icons with tiny labels */
+.network-icon li a { display: flex; flex-direction: column; align-items: center; text-decoration: none; }
+.network-icon .icon-label { font-size: 0.62rem; margin-top: 4px; letter-spacing: 0.03em; color: #666; }
+.dark-mode .network-icon .icon-label { color: #aaa; }
+.fa-graduation-cap:before { content: "\f19d"; }
